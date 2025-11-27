@@ -1,0 +1,184 @@
+Q1, Write a query to fetch the ENAME and JOB of all employees from the EMP table.
+SELECT ename, job FROM emp1;
+
+Q2, Retrieve all columns of employees who work in department 20.
+SELECT * FROM emp1 
+WHERE deptno = 20;
+
+Q3: Find the employee names and their salaries increased by 70%.
+SELECT ename, sal * 1.70 AS increased_salary
+FROM emp1;
+
+Q4: List employees with a salary greater than 2000 and less than 4000.
+SELECT * FROM emp1 
+WHERE sal > 2000 AND sal < 4000;
+
+Q5: List employees whose job is either ‘MANAGER’ or ‘ANALYST’.
+SELECT * FROM emp1 
+WHERE job IN ('Manager', 'Analyst');
+
+Q6: Find employees whose salary is not between 1000 and 3000.
+SELECT * FROM emp1 
+WHERE sal NOT BETWEEN 1000 AND 3000;
+
+Q7: List employees whose name starts with ‘S’.
+SELECT * FROM emp1 
+WHERE ename LIKE 'S%';
+
+Q8: Display employees who do not have a manager assigned.
+SELECT * FROM emp1 
+WHERE mgr IS NULL;
+
+Q9: Find the total salary of all employees.
+SELECT SUM(sal) AS total_salary 
+FROM emp1;
+
+Q10: List the maximum salary in each department.
+SELECT deptno, MAX(sal) AS max_salary
+FROM emp1
+GROUP BY deptno;
+
+Q11: List all employees ordered by salary descending.
+SELECT * FROM emp1
+ORDER BY sal DESC;
+
+Q12: Find the names of employees whose salary is greater than the average salary.
+SELECT ename, sal 
+FROM emp1
+WHERE sal > (SELECT AVG(sal) FROM emp1);
+
+Q13: List employees who earn the highest salary in their department.
+SELECT e.*
+FROM emp1 e
+WHERE sal = (
+    SELECT MAX(sal) 
+    FROM emp1 
+    WHERE deptno = e.deptno
+);
+
+Q14: Find the 2nd highest salary from EMP.
+SELECT DISTINCT sal
+FROM emp1
+ORDER BY sal DESC
+LIMIT 1 OFFSET 1;
+
+Q15: Write an inner join query to display employee names and department names.
+SELECT e.ename, d.dname
+FROM emp1 e
+INNER JOIN dept d
+ON e.deptno = d.deptno;
+
+Q16: Display all employees with department details, including those without a department (Left Join).
+SELECT e.*, d.dname, d.loc
+FROM emp1 e
+LEFT JOIN dept d
+ON e.deptno = d.deptno;
+
+Q17: List employees and departments using RIGHT JOIN.
+SELECT e.*, d.dname, d.loc
+FROM emp1 e
+RIGHT JOIN dept d
+ON e.deptno = d.deptno;
+
+Q18: Perform a FULL JOIN to show all employees and all departments.
+SELECT e.*, d.*
+FROM emp1 e
+LEFT JOIN dept d ON e.deptno = d.deptno
+
+UNION ALL
+
+SELECT e.*, d.*
+FROM emp1 e
+RIGHT JOIN dept d ON e.deptno = d.deptno
+WHERE e.deptno IS NULL;
+
+Q19: List employees and departments using a NATURAL JOIN.
+SELECT *
+FROM emp1
+NATURAL JOIN dept;
+
+Q20: Show all pairs of employees and departments using a CROSS JOIN.
+SELECT *
+FROM emp1 CROSS JOIN dept;
+
+
+Q21: Show employees reporting to themselves using a SELF JOIN.
+SELECT e.ename AS employee, m.ename AS manager
+FROM emp1 e
+JOIN emp1 m 
+ON e.mgr = m.empID;
+
+Q22: List employees who earn more than the employee ‘SCOTT’.
+SELECT *
+FROM emp1
+WHERE sal > (SELECT sal FROM emp1 WHERE ename = 'Scott');
+
+Q23: Find departments where the maximum salary is greater than 3000.
+SELECT deptno, MAX(sal) AS max_sal
+FROM emp1
+GROUP BY deptno
+HAVING MAX(sal) > 3000;
+
+Q24: Find the 3rd highest salary.
+SELECT DISTINCT sal
+FROM emp1
+ORDER BY sal DESC
+LIMIT 1 OFFSET 2;
+
+Q25: Find the 2nd lowest salary.
+SELECT DISTINCT sal
+FROM emp1
+ORDER BY sal ASC
+LIMIT 1 OFFSET 1;
+
+Q26: List employees whose job is not ‘CLERK’ and salary is above 2000.
+SELECT *
+FROM emp1
+WHERE job <> 'Clerk' AND sal > 2000;
+
+ Q27: Find employees whose names end with ‘R’.
+SELECT *
+FROM emp1
+WHERE ename LIKE '%R';
+
+Q28: Find employees whose department number is 10 or 30.
+SELECT *
+FROM emp1
+WHERE deptno IN (10, 30);
+
+Q29: Find all departments where the average salary of employees is greater than 2000. Show the department number and average salary.
+SELECT deptno, AVG(sal) AS avg_salary
+FROM emp1
+GROUP BY deptno
+HAVING AVG(sal) > 2000;
+
+Q30: List the department number and the count of employees for departments that have more than 2 employees.
+SELECT deptno, COUNT(*) AS emp_count
+FROM emp1
+GROUP BY deptno
+HAVING COUNT(*) > 2;
+
+Q31: Find all job titles where the maximum salary exceeds 3000. Show the job title, maximum salary, and average salary.
+SELECT job, 
+       MAX(sal) AS max_salary,
+       AVG(sal) AS avg_salary
+FROM emp1
+GROUP BY job
+HAVING MAX(sal) > 3000;
+
+Q32: Display the department number and the total salary of employees for departments where the total salary is between 5000 and 10000.
+SELECT deptno, SUM(sal) AS total_salary
+FROM emp1
+GROUP BY deptno
+HAVING SUM(sal) BETWEEN 5000 AND 10000;
+
+Q33: Find the total salary paid in each department.
+SELECT deptno, SUM(sal) AS total_salary
+FROM emp1
+GROUP BY deptno;
+
+Q34: Find departments with total salary > 7000.
+SELECT deptno, SUM(sal) AS total_salary
+FROM emp1
+GROUP BY deptno
+HAVING SUM(sal) > 7000;
